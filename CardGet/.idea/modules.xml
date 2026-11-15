@@ -2,7 +2,7 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/CardGetter.java.iml" filepath="$PROJECT_DIR$/CardGetter.java.iml" />
+      <module fileurl="file://$PROJECT_DIR$/CardGet.iml" filepath="$PROJECT_DIR$/CardGet.iml" />
     </modules>
   </component>
 </project>
