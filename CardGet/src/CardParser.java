@@ -2,14 +2,14 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.net.http.HttpResponse;
 import java.util.ArrayList;
-
+//Imports
 
 public class CardParser {
+    //Returns card prices as arraylist
     public static ArrayList<String> getCardPrices(HttpResponse<String> response) throws Exception {
         ObjectMapper mapper = new ObjectMapper();
         JsonNode root = mapper.readTree(response.body());
         JsonNode dataArray = root.path("data");
-
         ArrayList<String> cardPrices = new ArrayList<>();
         if (dataArray.isArray()) {
             for (JsonNode card : dataArray) {
@@ -22,6 +22,7 @@ public class CardParser {
         }
         return cardPrices;
     }
+    //Returns card sets as arraylist
     public static ArrayList<String> getCardSet(HttpResponse<String> response) throws Exception {
         ObjectMapper mapper = new ObjectMapper();
         JsonNode root = mapper.readTree(response.body());
@@ -39,6 +40,7 @@ public class CardParser {
         }
         return cardSets;
     }
+    //Returns card names as arraylist
     public static ArrayList<String> getCardNames(HttpResponse<String> response) throws Exception {
         ObjectMapper mapper = new ObjectMapper();
         JsonNode root = mapper.readTree(response.body());
