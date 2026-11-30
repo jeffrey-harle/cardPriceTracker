@@ -33,8 +33,10 @@ public class Main {
                 response.statusCode() < 300) {
             ArrayList<String> names = CardParser.getCardNames(response);
             ArrayList<String> prices = CardParser.getCardPrices(response);
+            ArrayList<String> sets = CardParser.getCardSet(response);
             for (int i = 0; i < names.size(); i++) {
                 System.out.println(names.get(i));
+                System.out.println(sets.get(i));
                 System.out.println(prices.get(i));
             }
 

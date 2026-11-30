@@ -22,6 +22,23 @@ public class CardParser {
         }
         return cardPrices;
     }
+    public static ArrayList<String> getCardSet(HttpResponse<String> response) throws Exception {
+        ObjectMapper mapper = new ObjectMapper();
+        JsonNode root = mapper.readTree(response.body());
+        JsonNode dataArray = root.path("data");
+
+        ArrayList<String> cardSets = new ArrayList<>();
+        if (dataArray.isArray()) {
+            for (JsonNode card : dataArray) {
+                if (card.hasNonNull("set_name")) {
+                    cardSets.add(card.get("set_name").asText());
+                } else {
+                    cardSets.add("Null");
+                }
+            }
+        }
+        return cardSets;
+    }
     public static ArrayList<String> getCardNames(HttpResponse<String> response) throws Exception {
         ObjectMapper mapper = new ObjectMapper();
         JsonNode root = mapper.readTree(response.body());
