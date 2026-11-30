@@ -9,4 +9,4 @@ Language: Java
 Libraries: Jackson
 External Tools: TCGAPI
 
-Usage: Run JAR and input the name of a card as the first argument. Returns all cards containing that argument alongside set number and price. Enclose args in quotes if you want to use spaces in card name. 
+Usage: Run JAR in artifacts and input the name of a card as the first argument. Returns all cards containing that argument alongside set number and price. Enclose args in quotes if you want to use spaces in card name. 
