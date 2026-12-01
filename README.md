@@ -13,4 +13,4 @@ Usage: Run JAR in artifacts and input the name of a card as the first argument. 
 
 ADDITIONAL FEATURE: Put card ID number instead of name and put a second argument after to get price change in the last 7 days
 
-Video: https://drive.google.com/drive/home?dmr=1&ec=wgc-drive-%5Bmodule%5D-goto
+Video: https://drive.google.com/file/d/1S2iyJA9gokpCvqjjpjX0rJFkb1Lu1YiA/view?usp=sharing
