@@ -22,6 +22,23 @@ public class CardParser {
         }
         return cardPrices;
     }
+    //Returns card ids as arraylist
+    public static ArrayList<String> getCardIDs(HttpResponse<String> response) throws Exception {
+        ObjectMapper mapper = new ObjectMapper();
+        JsonNode root = mapper.readTree(response.body());
+        JsonNode dataArray = root.path("data");
+        ArrayList<String> cardIDs = new ArrayList<>();
+        if (dataArray.isArray()) {
+            for (JsonNode card : dataArray) {
+                if (card.hasNonNull("id")) {
+                    cardIDs.add(card.get("id").asText());
+                } else {
+                    cardIDs.add("Null");
+                }
+            }
+        }
+        return cardIDs;
+    }
     //Returns card sets as arraylist
     public static ArrayList<String> getCardSet(HttpResponse<String> response) throws Exception {
         ObjectMapper mapper = new ObjectMapper();
@@ -55,5 +72,20 @@ public class CardParser {
             }
         }
         return cardNames;
+    }
+    public static String getPriceChange(HttpResponse<String> response) throws Exception {
+        ObjectMapper mapper = new ObjectMapper();
+        JsonNode root = mapper.readTree(response.body());
+        JsonNode dataArray = root.path("data");
+        if (dataArray.isArray()) {
+            for (JsonNode card : dataArray) {
+                if (card.hasNonNull("price_change_7d")) {
+                    return card.get("price_change_7d").asText();
+                } else {
+                    return "Null";
+                }
+            }
+        }
+        return "Null";
     }
 }
